@@ -1,0 +1,88 @@
+@model IEnumerable<LibraryManagement.Client.Models.BookViewModel>
+
+@{
+    ViewData["Title"] = "Books in Author";
+    var author = ViewBag.Author as LibraryManagement.Client.Models.AuthorViewModel;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>Books in "@author?.AuthorName"</h2>
+        @if (!string.IsNullOrEmpty(author?.Description))
+        {
+            <p class="text-muted">@author.Description</p>
+        }
+    </div>
+    <div>
+        <a asp-controller="Book" asp-action="Create" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add New Book
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">Back to Authors</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <h5>No books in this author.</h5>
+        <p>Add some books to this author to see them here.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Book ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Age</th>
+                    <th>Status</th>
+                    <th>Enrolled</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.BookId</td>
+                    <td>@book.FullName</td>
+                    <td>@book.Email</td>
+                    <td>@(book.PhoneNumber ?? "N/A")</td>
+                    <td>@book.Age</td>
+                    <td>
+                        @{
+                            var statusClass = book.Status switch
+                            {
+                                "Active" => "bg-success",
+                                "Inactive" => "bg-secondary",
+                                "Graduated" => "bg-primary",
+                                "Suspended" => "bg-danger",
+                                _ => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @statusClass">@book.Status</span>
+                    </td>
+                    <td>@book.CreatedAt.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a asp-controller="Book" asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-primary" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-controller="Book" asp-action="UpdateStatus" asp-route-id="@book.Id" class="btn btn-sm btn-warning" title="Update Status">
+                                <i class="fas fa-user-edit"></i>
+                            </a>
+                            <a asp-controller="Book" asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-danger" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

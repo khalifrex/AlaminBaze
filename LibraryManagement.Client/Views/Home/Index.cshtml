@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to  Library Management System</h1>
+    <p class="lead">Manage books and authors with ease</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Book Management</h5>
+                <p class="card-text">Add new book, update their information, manage enrollment status, and organize books by authors.</p>
+                <div class="mt-auto">
+                    <a asp-controller="Book" asp-action="Index" class="btn btn-primary me-2">
+                        <i class="fas fa-list"></i> View Books
+                    </a>
+                    <a asp-controller="Book" asp-action="Create" class="btn btn-outline-primary">
+                        <i class="fas fa-plus"></i> Add Book
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-building fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Author Management</h5>
+                <p class="card-text">Create and manage academic authors. Organize books into different authors and track enrollment numbers.</p>
+                <div class="mt-auto">
+                    <a asp-controller="Author" asp-action="Index" class="btn btn-success me-2">
+                        <i class="fas fa-list"></i> Authors
+                    </a>
+                    <a asp-controller="Author" asp-action="Create" class="btn btn-outline-success">
+                        <i class="fas fa-plus"></i> Add Author
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Quick Start Guide</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-building"></i> Step 1: Create Authors</h6>
+                        <p class="small">Start by creating academic authors to organize your books (e.g., Computer Science, Business Administration, Engineering).</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-user-graduate"></i> Step 2: Register Books</h6>
+                        <p class="small">Add books to your system with their personal information and assign them to the appropriate authors.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-chart-line"></i> Step 3: Manage Records</h6>
+                        <p class="small">Keep track of book enrollment status, update information, and manage your book database.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
